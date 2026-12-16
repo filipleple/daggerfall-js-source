@@ -5744,6 +5744,31 @@
   "tr": "cf428d855133",
   "by": "claude-in-session"
  },
+ "features.wetWorld.full": {
+  "en": "10b28a8c1e44",
+  "tr": "10b28a8c1e44",
+  "by": "claude-in-session"
+ },
+ "features.wetWorld.note": {
+  "en": "e037f55b38a4",
+  "tr": "e037f55b38a4",
+  "by": "claude-in-session"
+ },
+ "features.wetWorld.off": {
+  "en": "e3de5ab0ca4c",
+  "tr": "e3de5ab0ca4c",
+  "by": "claude-in-session"
+ },
+ "features.wetWorld.title": {
+  "en": "0af5957ede42",
+  "tr": "0af5957ede42",
+  "by": "claude-in-session"
+ },
+ "features.wetWorld.wet": {
+  "en": "9429cfe23a19",
+  "tr": "9429cfe23a19",
+  "by": "claude-in-session"
+ },
  "features.wildernessCamps.note": {
   "en": "8b69057e5914",
   "tr": "621ec837a6bf",
@@ -7924,9 +7949,29 @@
   "tr": "bf2dda857522",
   "by": "claude-in-session"
  },
+ "menu.home.privateHead": {
+  "en": "bacd0efc2ec6",
+  "tr": "bacd0efc2ec6",
+  "by": "claude-in-session"
+ },
  "menu.home.privateNote": {
   "en": "5e8e9e5fce4c",
   "tr": "2d87fd1b453c",
+  "by": "claude-in-session"
+ },
+ "menu.home.privatePlay": {
+  "en": "53a5cdf02d39",
+  "tr": "0e1ab2760cf7",
+  "by": "claude-in-session"
+ },
+ "menu.home.privatePlaySub": {
+  "en": "e40b4428f608",
+  "tr": "cee0565e7c36",
+  "by": "claude-in-session"
+ },
+ "menu.home.privateSiteNote": {
+  "en": "4b03de7adfd6",
+  "tr": "aa3c336bfbe1",
   "by": "claude-in-session"
  },
  "menu.home.privateSub": {
@@ -12609,6 +12654,11 @@
   "tr": "cdc6e7da2940",
   "by": "claude-in-session"
  },
+ "start.privateSite": {
+  "en": "ffddc8207310",
+  "tr": "e261d04b65b1",
+  "by": "claude-in-session"
+ },
  "stats.attributes": {
   "en": "a6652617f2c7",
   "tr": "38b6282527e1",
@@ -13347,31 +13397,6 @@
  "wild.zone.enter": {
   "en": "d8ef5b322bf0",
   "tr": "ece5c7f3662d",
-  "by": "claude-in-session"
- },
- "features.wetWorld.full": {
-  "en": "10b28a8c1e44",
-  "tr": "10b28a8c1e44",
-  "by": "claude-in-session"
- },
- "features.wetWorld.note": {
-  "en": "e037f55b38a4",
-  "tr": "e037f55b38a4",
-  "by": "claude-in-session"
- },
- "features.wetWorld.off": {
-  "en": "e3de5ab0ca4c",
-  "tr": "e3de5ab0ca4c",
-  "by": "claude-in-session"
- },
- "features.wetWorld.title": {
-  "en": "0af5957ede42",
-  "tr": "0af5957ede42",
-  "by": "claude-in-session"
- },
- "features.wetWorld.wet": {
-  "en": "9429cfe23a19",
-  "tr": "9429cfe23a19",
   "by": "claude-in-session"
  }
 }

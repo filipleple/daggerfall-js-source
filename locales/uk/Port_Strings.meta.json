@@ -3199,9 +3199,29 @@
   "tr": "88da66e575ae",
   "by": "claude-in-session"
  },
+ "menu.home.privateHead": {
+  "en": "bacd0efc2ec6",
+  "tr": "bacd0efc2ec6",
+  "by": "claude-in-session"
+ },
  "menu.home.privateNote": {
   "en": "5e8e9e5fce4c",
   "tr": "1bf9212b4d50",
+  "by": "claude-in-session"
+ },
+ "menu.home.privatePlay": {
+  "en": "53a5cdf02d39",
+  "tr": "ac866dc9a482",
+  "by": "claude-in-session"
+ },
+ "menu.home.privatePlaySub": {
+  "en": "e40b4428f608",
+  "tr": "eeb53b70f6f6",
+  "by": "claude-in-session"
+ },
+ "menu.home.privateSiteNote": {
+  "en": "4b03de7adfd6",
+  "tr": "6a566baab3bf",
   "by": "claude-in-session"
  },
  "menu.home.privateSub": {
@@ -5182,6 +5202,11 @@
  "staffEvent.spoils": {
   "en": "5de07de102b8",
   "tr": "7bfdb29784e7",
+  "by": "claude-in-session"
+ },
+ "start.privateSite": {
+  "en": "ffddc8207310",
+  "tr": "dcbd4d01cec0",
   "by": "claude-in-session"
  },
  "stats.attributes": {

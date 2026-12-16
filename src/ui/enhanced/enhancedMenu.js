@@ -479,7 +479,7 @@ function shopGem(home, chain) {
   if (shopFocusBack && !shopOpen) { shopFocusBack = false; globalThis.requestAnimationFrame?.(() => gem.focus?.()); }
   return gem;
 }
-let accountOffered = false;
+let accountOffered = !!webPrivateServer();   // a private server's own site never offers the game's account: it signs its players in itself
 // ═══ TILE2/ACC2: WHAT THE CLOUD HOLDS, ASKED ONCE PER VISIT ═══════
 //
 // A pane repaints on every press, every skin switch and every Escape.
@@ -4630,7 +4630,7 @@ function renderHome() {
     if (timersOpen && !mark) timersOpen = false;
     if (postOpen && !envelope) { postOpen = false; postKeep = {}; }
     if (seasonOpen && !laurel) seasonOpen = false;
-    if (accountOpen && !webPrivateServer()) {
+    if (accountOpen) {
       const acct = el('div', 'px-stage px-acctstage');
       acct.append(accountWindow());
       home.append(acct);
@@ -4747,8 +4747,8 @@ function renderHome() {
   // L10N1b: the language is asked first - the window waits while the
   // offer stands (found by tools/languageProbe.mjs: it covered the
   // offer, so a French player was asked in English before French).
-  if (!webPrivateServer() && !offer && !accountOpen && !accountOffered && !signedIn()) { accountOffered = true; accountOpen = true; }
-  if (accountOpen && !webPrivateServer()) {
+  if (!offer && !accountOpen && !accountOffered && !signedIn()) { accountOffered = true; accountOpen = true; }
+  if (accountOpen) {
     const acct = el('div', 'px-stage px-acctstage');
     acct.append(accountWindow());
     home.append(acct);
@@ -4841,7 +4841,7 @@ function drawDoors(menu) {
   // in, so the one door is the device's own games
   if (webPrivateServer()) {
     const here = page('px-page-online', t('menu.home.privateHead', 'Labyrinth'));
-    here.append(el('p', 'px-pagenote', t('menu.home.privateSiteNote', 'Every character plays online here, under your 629fm name. Saves stay on this device. The game reads your own copy of Daggerfall\u2019s ARENA2 folder.')));
+    here.append(el('p', 'px-pagenote', t('menu.home.privateSiteNote', 'Every character plays online here, under your 629fm name. Saves stay on this device.')));
     here.append(doorBtn('offline', t('menu.home.privatePlay', 'Play online'), t('menu.home.privatePlaySub', 'With everyone on Labyrinth, as your 629fm name'), level('offline')));
     return;
   }

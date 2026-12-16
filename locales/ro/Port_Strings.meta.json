@@ -22209,9 +22209,29 @@
   "tr": "a75c23a3a71c",
   "by": "claude-in-session"
  },
+ "menu.home.privateHead": {
+  "en": "bacd0efc2ec6",
+  "tr": "bacd0efc2ec6",
+  "by": "claude-in-session"
+ },
  "menu.home.privateNote": {
   "en": "5e8e9e5fce4c",
   "tr": "ab591ea5050a",
+  "by": "claude-in-session"
+ },
+ "menu.home.privatePlay": {
+  "en": "53a5cdf02d39",
+  "tr": "d347fe94fe84",
+  "by": "claude-in-session"
+ },
+ "menu.home.privatePlaySub": {
+  "en": "e40b4428f608",
+  "tr": "201383c81540",
+  "by": "claude-in-session"
+ },
+ "menu.home.privateSiteNote": {
+  "en": "4b03de7adfd6",
+  "tr": "630f41d2e0cc",
   "by": "claude-in-session"
  },
  "menu.home.privateSub": {
@@ -43782,6 +43802,11 @@
  "start.page.titleClassic": {
   "en": "d102b2a8b3d8",
   "tr": "f0859f98e98c",
+  "by": "claude-in-session"
+ },
+ "start.privateSite": {
+  "en": "ffddc8207310",
+  "tr": "f73231055a74",
   "by": "claude-in-session"
  },
  "stats.attributes": {
