@@ -20,6 +20,10 @@ export function privateServer(shell = /** @type {any} */ (globalThis).daggerShel
   return WEB_SERVER ? { url: WEB_SERVER } : null;
 }
 
+/** This page's build-time private server (VITE_PRIVATE_SERVER), or null. Such a site signs its players in itself, so
+ *  the title menu offers no account of the game's own. */
+export const webPrivateServer = () => WEB_SERVER;
+
 let running = !!WEB_SERVER;
 /** @type {null | (() => Promise<string|null>)} */
 let runMinter = null;

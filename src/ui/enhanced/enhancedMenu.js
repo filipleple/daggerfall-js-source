@@ -260,6 +260,7 @@ import { profileIconNode } from '../profileIcons.js';   // WITCH1: a profile ico
 import { ownIcon } from '../../systems/ownGlyphs.js';   // WITCH1: the icon the stored session says this device's player wears
 import { cloudIo, cloudList, pushSlot, pullSlot, removeCloudSlot, cloudOnly, slotKeyOf, cloudRefusalText } from '../../systems/cloudSaves.js';   // ACC2: the backup a tile can offer, AUDIT-312 F1's delete, and ACC2c's download of a save that is only up there
 import { serviceBase, storedSession } from '../../net/accountClient.js';
+import { webPrivateServer } from '../../net/privateServer.js';   // a private server's own site: its players sign in there, never here
 import { isBountyQuestId, abandonBountyQuest, shareBountyQuest, bountyQuestShareable } from '../../systems/bounty/bountyJournal.js';   // BOUNTY1: a bounty in the journal - its Abandon and its Share
 import { isHuntQuestId, abandonHuntQuest } from '../../systems/huntJournal.js';   // RVN7c: a revenant's hunt in the journal - its Abandon
 import { liveBundles, canEndBundle, endBundle } from '../../systems/mysticism.js';   // BUFF-END: the Stats page's Effects - the ONE bundle walk, and which the player may end
@@ -4625,7 +4626,7 @@ function renderHome() {
     if (timersOpen && !mark) timersOpen = false;
     if (postOpen && !envelope) { postOpen = false; postKeep = {}; }
     if (seasonOpen && !laurel) seasonOpen = false;
-    if (accountOpen) {
+    if (accountOpen && !webPrivateServer()) {
       const acct = el('div', 'px-stage px-acctstage');
       acct.append(accountWindow());
       home.append(acct);
@@ -4742,8 +4743,8 @@ function renderHome() {
   // L10N1b: the language is asked first - the window waits while the
   // offer stands (found by tools/languageProbe.mjs: it covered the
   // offer, so a French player was asked in English before French).
-  if (!offer && !accountOpen && !accountOffered && !signedIn()) { accountOffered = true; accountOpen = true; }
-  if (accountOpen) {
+  if (!webPrivateServer() && !offer && !accountOpen && !accountOffered && !signedIn()) { accountOffered = true; accountOpen = true; }
+  if (accountOpen && !webPrivateServer()) {
     const acct = el('div', 'px-stage px-acctstage');
     acct.append(accountWindow());
     home.append(acct);
@@ -4830,6 +4831,14 @@ function drawDoors(menu) {
     priv.append(el('p', 'px-pagenote', t('menu.home.privateNote', 'Private servers run in the desktop app: host a game on your PC, or join a friend\'s by their address. A browser cannot do either.')));
     priv.append(doorBtn('getapp', t('menu.home.getApp', 'Get the desktop app'), '', () => globalThis.open?.('../#desktop', '_blank', 'noopener')));
     priv.append(doorBtn('back', t('menu.home.back', 'Back'), '', level('where')));
+    return;
+  }
+  // a private server's own site: every character on this device plays online there, under the name its site signed
+  // in, so the one door is the device's own games
+  if (webPrivateServer()) {
+    const here = page('px-page-online', t('menu.home.privateHead', 'Labyrinth'));
+    here.append(el('p', 'px-pagenote', t('menu.home.privateSiteNote', 'Every character plays online here, under your 629fm name. Saves stay on this device.')));
+    here.append(doorBtn('offline', t('menu.home.play', 'Play'), t('menu.home.offlineSub', 'Your own game, kept on this device'), level('offline')));
     return;
   }
   page('px-page-online', t('menu.home.realmHead', 'The Realm'))

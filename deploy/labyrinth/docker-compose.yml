@@ -8,6 +8,8 @@ services:
     mem_limit: 256m
     environment:
       SERVER_NAME: Labyrinth
+      # the raycaster's 629fm session check: who the cookie on POST /private/token belongs to
+      SESSION_URL: http://go-backend:8080/session
     volumes:
       - daggerfall-world:/data
 
