@@ -45,7 +45,9 @@ import { mountFpsCounter } from './ui/fpsCounter.js';   // FPS1: the counter, ov
 import { installFramePacer } from './systems/frameCap.js';   // FPS-VSYNC (AUDIT 28e): the desktop app's lifted wait, paced by the cap
 import { setScreenshotCanvas } from './ui/screenshot.js';   // KB1: the PrintScreen action's canvas - the key itself is routed by the hosts (AUDIT KB1)
 import { getPref } from './systems/uiPrefs.js';   // FPS1: its switch
-import { publishBootParams, BOOT_DOOR_KEYS } from './systems/online/onlineLane.js';   // MAC-N3: the boot's params are the URL, or the online lane reads nothing
+import { publishBootParams, BOOT_DOOR_KEYS } from './systems/online/onlineLane.js';
+import { webPrivateServer } from './net/privateServer.js';   // a private server's own site: no front door, one spawn
+import { restorableSaves } from './systems/save/saveSlots.js';   // MAC-N3: the boot's params are the URL, or the online lane reads nothing
 // The deployed site is redeployed several times a day and every deploy
 // renames chunks, so a page held open across one is holding a map of a
 // build that is gone. Recoverable, and the law of that is its own file.
@@ -176,7 +178,16 @@ async function boot() {
   // old bare-URL behaviour under ?skin=classic, kept for the probes
   // that pin classic geometry from the title on.
   let choice;
+  // A PRIVATE SERVER'S OWN SITE (VITE_PRIVATE_SERVER) has no front door: the newest save goes on, or a device with none
+  // makes a character. `?menu` opens the door as everywhere else (a second character, the settings before the game).
+  const straightIn = !!webPrivateServer() && !params.has('begin') && !params.has('menu');
   if (params.has('begin')) choice = 'begin';
+  else if (straightIn) {
+    for (const k of BOOT_DOOR_KEYS) params.delete(k);
+    let saves = [];
+    try { saves = restorableSaves(); } catch { /* no storage: a new character */ }
+    choice = saves.length ? 'continue' : 'new';
+  }
   else {
     // BOOT1: THE WARM-UP. Every door out of this menu ends in bootWorld,
     // so the world host's chunks start downloading NOW - behind the
@@ -305,6 +316,14 @@ async function boot() {
     // uiSkin, getPref and modSetting) reads location.search: it never
     // saw a Play Online session, so the skin stayed the player's
     // stored choice and a Classic player had no chat.
+    // A private server's own site stands every new character at its one spawn, outdoors (the start no menu door names:
+    // no Privateer's Hold), so the players meet. The site's labyrinth.json `spawn` names it; Daggerfall's city else.
+    if (webPrivateServer() && choice === 'new') {
+      const spawn = await labyrinthSpawn();
+      params.delete('classic');
+      params.set('region', spawn.region);
+      params.set('loc', spawn.loc);
+    }
     publishBootParams(params);
     return bootWorld(canvas, renderer, params, status);
   }
@@ -513,3 +532,16 @@ document.getElementById('c')?.addEventListener('webglcontextlost', (e) => {
   el.onclick = () => location.reload();
   el._kept = true; el._dismiss?.remove?.();   // AUDIT RPT1026 K2: the way back is never dismissed (crashDismiss), nor given a Dismiss by a later throw
 });
+
+/** A private server's own site's spawn for new characters: `{ region, loc }` from the site's labyrinth.json (one level
+ *  above the game's page), else the city of Daggerfall. */
+async function labyrinthSpawn() {
+  const fallback = { region: 'Daggerfall', loc: 'Daggerfall' };
+  try {
+    const res = await fetch('../labyrinth.json', { cache: 'no-store' });
+    if (!res.ok) return fallback;
+    const spawn = (await res.json())?.spawn;
+    const ok = (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 64;
+    return ok(spawn?.region) && ok(spawn?.loc) ? { region: spawn.region.trim(), loc: spawn.loc.trim() } : fallback;
+  } catch { return fallback; }
+}

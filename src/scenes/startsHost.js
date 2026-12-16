@@ -35,6 +35,7 @@ import { longitudeLatitudeToMapPixel, REGION_NAMES } from '../formats/mapsFile.j
 import { t } from '../systems/textManager.js';
 import { CYRODIIL_THEATRE } from '../systems/wild/cyrodiilZone.js'; // AUDIT STARTS W2: online, the open zone is the Imperial Province
 import { PROVINCE_OF_ID } from '../world/tamriel/tamrielLand.js';
+import { webPrivateServer } from '../net/privateServer.js'; // a private server's own site: one spawn, no province starts
 
 /** How long a province's start waits on the land past the Bay's trace. The trace's promise settles when it lands and
  *  when it fails (world.js arenaTraced), so this bounds only a fetch that hangs; a start that gives up names no dungeon
@@ -62,6 +63,10 @@ export const STARTS_TEXT = Object.freeze({
   /** AUDIT STARTS W2: why the page shuts the Imperial Province's start to a character born online - its row's tag. */
   get openZone() {
     return t('start.openZone', 'the open zone online');
+  },
+  /** A private server's own site starts everyone at its one spawn - the province rows' tag there. */
+  get privateSite() {
+    return t('start.privateSite', 'everyone starts together here');
   },
 });
 
@@ -98,9 +103,9 @@ export function createStartsHost(host) {
     params.has('online') && !!start?.province && start.province === PROVINCE_OF_ID[CYRODIIL_THEATRE];
   /** Can the world stand `start`? The Bay's always; a province's where the land past the Bay stands its lairs, and online
    *  never inside the open zone. */
-  const open = (start) => start === BAY_START || (!!pastBay && !!start?.province && !zoneShut(start));
+  const open = (start) => start === BAY_START || (!webPrivateServer() && !!pastBay && !!start?.province && !zoneShut(start));
   /** Why a start the host cannot stand is shut - the page's tag for it (null: the page's own word). */
-  const why = (start) => (zoneShut(start) ? STARTS_TEXT.openZone : null);
+  const why = (start) => (webPrivateServer() && start?.province ? STARTS_TEXT.privateSite : zoneShut(start) ? STARTS_TEXT.openZone : null);
   /** The page's answer, else the boot's `?start=` (a dev door for a headless character), else the Bay's. */
   const startNow = () => startByKey(chosen) ?? startByKey(params.get('start')) ?? BAY_START;
   /** The Bay's start is Privateer's Hold's: a character the boot stood anywhere else is handed the commission. */
