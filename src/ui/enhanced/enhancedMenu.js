@@ -1274,12 +1274,16 @@ function portraitOf(save) {
 function profileMark() {
   const who = storedSession(appStorage());
   const save = profileCharacter();
-  return profileBadge(document, {
+  const badge = profileBadge(document, {
     session: who,
     save,
     face: portraitOf(save),   // WITCH1: the icon worn, else the face
     onOpen: () => { accountOpen = true; render(); },
   });
+  // a private server's own site has no account of the game's to sign in to: the badge keeps its place (the marks
+  // beside it anchor to it) and shows nothing
+  if (webPrivateServer()) { badge.style.visibility = 'hidden'; badge.setAttribute('aria-hidden', 'true'); badge.setAttribute('inert', ''); }
+  return badge;
 }
 
 /** SUPPORT1 (Mac, 2026-10-05: "add the patron/kofi ingame on the main menu as 2 icons"): THE ASKS, top-left of the
@@ -4837,8 +4841,8 @@ function drawDoors(menu) {
   // in, so the one door is the device's own games
   if (webPrivateServer()) {
     const here = page('px-page-online', t('menu.home.privateHead', 'Labyrinth'));
-    here.append(el('p', 'px-pagenote', t('menu.home.privateSiteNote', 'Every character plays online here, under your 629fm name. Saves stay on this device.')));
-    here.append(doorBtn('offline', t('menu.home.play', 'Play'), t('menu.home.offlineSub', 'Your own game, kept on this device'), level('offline')));
+    here.append(el('p', 'px-pagenote', t('menu.home.privateSiteNote', 'Every character plays online here, under your 629fm name. Saves stay on this device. The game reads your own copy of Daggerfall\u2019s ARENA2 folder.')));
+    here.append(doorBtn('offline', t('menu.home.privatePlay', 'Play online'), t('menu.home.privatePlaySub', 'With everyone on Labyrinth, as your 629fm name'), level('offline')));
     return;
   }
   page('px-page-online', t('menu.home.realmHead', 'The Realm'))
