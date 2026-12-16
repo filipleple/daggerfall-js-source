@@ -1,9 +1,9 @@
 # The relay beside the raycaster's stack on labyrinth.629fm.com. Caddy (in that stack) reaches it as
 # daggerfall-relay:7777 on the shared network; it publishes no port.
-#   RELAY_TAG=<tag> docker-compose -p daggerfall -f docker-compose.yml up -d
+#   echo RELAY_TAG=<tag> > .env && docker-compose -p daggerfall up -d
 services:
   daggerfall-relay:
-    image: daggerfall-relay:${RELAY_TAG:?set RELAY_TAG}
+    image: ghcr.io/filipleple/daggerfall-relay:${RELAY_TAG:?set RELAY_TAG}
     restart: unless-stopped
     mem_limit: 256m
     environment:
