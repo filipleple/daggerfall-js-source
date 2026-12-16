@@ -1,0 +1,6 @@
+*
+!app/package.json
+!app/package-lock.json
+!app/private/host.mjs
+!dist/private/relay.mjs
+!deploy/labyrinth/server.mjs

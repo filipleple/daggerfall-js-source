@@ -1,0 +1,20 @@
+# The relay beside the raycaster's stack on labyrinth.629fm.com. Caddy (in that stack) reaches it as
+# daggerfall-relay:7777 on the shared network; it publishes no port.
+#   RELAY_TAG=<tag> docker-compose -p daggerfall -f docker-compose.yml up -d
+services:
+  daggerfall-relay:
+    image: daggerfall-relay:${RELAY_TAG:?set RELAY_TAG}
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      SERVER_NAME: Labyrinth
+    volumes:
+      - daggerfall-world:/data
+
+networks:
+  default:
+    external: true
+    name: backend-raycast_default
+
+volumes:
+  daggerfall-world:

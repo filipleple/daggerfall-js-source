@@ -3,17 +3,24 @@
 // hands the page its loopback address (app/preload.cjs). A local character then plays online there, signed in by
 // the host's own key. From the world's boot the page reaches no account service, so nothing reaches the realm.
 // A realm character comes as a copy: the title menu still reaches the service, so Copy to offline works there.
+// A web build made with VITE_PRIVATE_SERVER is a private server's own site: its relay is that address, and no page of it
+// reaches an account service at all.
 import { relayUrl, sanitizeName } from './wire.js';
 import { appStorage } from '../systems/appStorage.js';
+
+/** A web build's own private server: the wss:// relay address baked in at build time (VITE_PRIVATE_SERVER), or
+ *  null. A page built with one plays only there and reaches no account service from its first load. */
+const WEB_SERVER = relayUrl(import.meta.env?.VITE_PRIVATE_SERVER);
 
 /** The private server this page plays on - `{ url }` - or null for the main servers.
  *  @param {any} [shell] the desktop shell's bridge (window.daggerShell) */
 export function privateServer(shell = /** @type {any} */ (globalThis).daggerShell) {
   const url = relayUrl(shell?.privateServer?.url);
-  return url && url.startsWith('ws://') ? { url } : null;
+  if (url && url.startsWith('ws://')) return { url };
+  return WEB_SERVER ? { url: WEB_SERVER } : null;
 }
 
-let running = false;
+let running = !!WEB_SERVER;
 /** @type {null | (() => Promise<string|null>)} */
 let runMinter = null;
 /** The world's boot on a private server starts the run: from then on the page reaches no account service. */
